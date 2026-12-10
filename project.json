@@ -1,0 +1,89 @@
+{
+  "slug": "murmur",
+  "name": "Murmur Map",
+  "ticker": "MURMURMAP",
+  "hook": "Every narrative starts as a murmur.",
+  "oneLiner": "The whole Solana meme market as one live murmuration: every coin a point, flocking into the metas that are moving right now.",
+  "tickerOptions": [
+    {
+      "ticker": "MURMURMAP",
+      "status": "unique",
+      "note": "0 matches on DexScreener, GeckoTerminal, Jupiter and Solana Tracker (pump.fun included), 2026-11-01. Approved by the owner 2026-11-01"
+    },
+    {
+      "ticker": "MURMUR",
+      "status": "taken",
+      "note": "taken on 2026-11-01: 9 tokens (3 named Murmur, 3 Ghost Murmur and others; GeckoTerminal and Jupiter); see builds/TICKERS.md"
+    }
+  ],
+  "domainOptions": [
+    {
+      "domain": "murmurmap.fun",
+      "status": "the pick, approved by the owner 2026-11-01",
+      "note": "free by RDAP on 2026-11-01 (builds/TICKERS.md); murmurmap.xyz is taken. Re-check at launch"
+    }
+  ],
+  "idea": "Murmur Map watches the Solana meme market move the way starlings do. Every live coin is one point of light. Points flock into the metas DexScreener tracks (Cat, Brainrot, x402, TikTok and whatever shows up next), flocks swell and drift as money moves in and out, and a new narrative shows up first as a faint murmur at the edge. Tap a flock to open the meta: its market cap, its 1 h and 24 h move, the coins leading it, and a one-line read. A meta radar traders keep open in a tab; the coin is the ticker for watching the flock.",
+  "useCase": "Traders see which narrative is heating up before it trends on X, in one look, without opening ten DexScreener tabs.",
+  "howItWorks": [
+    "Every point is a live Solana coin; its meta decides which flock it joins",
+    "Flocks grow, shrink and drift with market cap and volume, refreshed every minute",
+    "Tap a flock: its numbers, the coins leading it and a one-line read",
+    "A new meta appears as a murmur at the edge before it's big"
+  ],
+  "kind": "a live market tool (a meta radar)",
+  "difficulty": "medium",
+  "hours": 6,
+  "meta": "Tech coins with a real product (x402 and AI infra, like CodecFlow) hold up while pure memes rotate (2026-10-31). DexScreener's trending metas change daily (Cat, Brainrot, TikTok, Internet Animals, x402 on 2026-10-31) and traders chase them.",
+  "firstTenSeconds": "A black field of thousands of points moves like a murmuration and settles into named flocks; the flock that is up most this hour is lit in the accent colour.",
+  "mascot": "No cartoon mascot. The brand mark is a small murmuration that forms an M; it is also the PFP.",
+  "coinLoop": "$MURMURMAP has its own point that flies with the flock it belongs to. Optional holder perks: a longer replay (6 h, then 24 h, then 7 d) and a ping when a new meta forms.",
+  "ai": "A one-line read of each meta from the site's server (BlockRun), with fallback lines.",
+  "data": [
+    {
+      "what": "trending metas: market cap, volume, liquidity, coin count, 5 m / 1 h / 6 h / 24 h change",
+      "source": "DexScreener metas API, https://api.dexscreener.com/metas/trending/v1 (no key), read on the server",
+      "fresh": "60 s"
+    },
+    {
+      "what": "the coins in each meta, Solana only (the API is multi-chain)",
+      "source": "DexScreener https://api.dexscreener.com/metas/meta/v1/<slug>",
+      "fresh": "60 s"
+    },
+    {
+      "what": "$MURMURMAP's own stats once it is live",
+      "source": "DexScreener / Helius",
+      "fresh": "60 s"
+    }
+  ],
+  "share": "A snapshot card of the flock right now, for example 'Brainrot +18% this hour, 31 coins', with the field as the image.",
+  "art": {
+    "material": "CodecFlow style, at the owner's request (2026-10-31): black, thin grid lines with + marks at the corners, a clean grotesk with small mono uppercase labels, one accent of its own, one live WebGL hero (the murmuration), one dark product render (the Murmur Map app on a device).",
+    "notes": "Dark only. Its own accent colour (never CodecFlow's lime, Diggy's lava or Keeper's rain blue), its own hero subject and its own copy; no dot-matrix face. Never the photoreal AI look."
+  },
+  "port": 5303,
+  "status": "building",
+  "contract": "A7UUbj5vEfiMzeH4kyr3rfY9MeXhXZHf77zBGFLKpump",
+  "links": {
+    "x": "https://x.com/murmurmap",
+    "telegram": null,
+    "site": "https://murmurmap.fun"
+  },
+  "themeColor": "#000000",
+  "picked": {
+    "x": {
+      "value": "murmurmap",
+      "status": "approved by the owner 2026-11-01 (one name, everywhere: name = ticker = X = domain)",
+      "checked": "free on 2026-11-01 (X sign-up check, builds/TICKERS.md). Re-check at launch"
+    },
+    "domain": {
+      "value": "murmurmap.fun",
+      "status": "approved by the owner 2026-11-01",
+      "checked": "free by RDAP on 2026-11-01 (builds/TICKERS.md). Re-check at registration"
+    }
+  },
+  "x": {
+    "name": "Murmur Map",
+    "bio": "The Solana meme market as one live flock. Every point is a coin; tap a flock to read its meta. Not trading advice. $MURMURMAP"
+  }
+}

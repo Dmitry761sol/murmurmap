@@ -1,0 +1,931 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist/wght.css";
+@import "@fontsource-variable/geist-mono/wght.css";
+@import "./kit/kit.css";
+
+/* Murmur's own style (not src/look/): black, five greys, one dusk-violet accent used on a handful of things, thin
+   grid lines with + marks, Geist for words and Geist Mono for small uppercase labels and numbers. Dark only: there
+   is no light theme and no toggle. Fonts are bundled (fontsource); nothing is fetched at runtime. */
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: dark;
+
+  /* the one accent: dusk violet, starlings at dusk (sameness.mjs reads --lk-accent) */
+  --lk-accent: #a48bff;
+  --m-accent: var(--lk-accent);
+  --m-on-accent: #0b0814;
+
+  /* five greys on black */
+  --m-ground: #000000;
+  --m-raise: #0a0a0a;
+  --m-line: #1c1c1c;
+  --m-line-2: #2c2c2c;
+  --m-plus: #4a4a4a;
+  --m-dim: #5b5b5b;
+  /* small secondary text: #8f8f8f is 6.9:1 on black */
+  --m-muted: #8f8f8f;
+  --m-soft: #cacaca;
+  --m-text: #ebebeb;
+
+  /* tiny status colours, numbers only */
+  --m-up: #7fd6a2;
+  --m-down: #ff8f86;
+
+  --m-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --m-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* shadcn tokens, mapped onto Murmur's */
+  --background: var(--m-ground);
+  --foreground: var(--m-text);
+  --card: var(--m-raise);
+  --card-foreground: var(--m-text);
+  --popover: var(--m-raise);
+  --popover-foreground: var(--m-text);
+  --primary: var(--m-accent);
+  --primary-foreground: var(--m-on-accent);
+  --secondary: var(--m-raise);
+  --secondary-foreground: var(--m-text);
+  --muted: var(--m-raise);
+  --muted-foreground: var(--m-muted);
+  --accent: var(--m-raise);
+  --accent-foreground: var(--m-text);
+  --destructive: var(--m-down);
+  --border: var(--m-line-2);
+  --input: var(--m-line-2);
+  --ring: var(--m-accent);
+  --radius: 0px;
+}
+
+@theme inline {
+  --font-sans: var(--m-sans);
+  --font-mono: var(--m-mono);
+  --font-heading: var(--m-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--m-text);
+  --color-soft: var(--m-soft);
+  --color-quiet: var(--m-muted);
+  --color-dim: var(--m-dim);
+  --color-line: var(--m-line);
+  --color-line-2: var(--m-line-2);
+  --color-violet: var(--m-accent);
+  --color-up: var(--m-up);
+  --color-down: var(--m-down);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+}
+
+@layer base {
+  html {
+    background: var(--m-ground);
+    color: var(--m-text);
+    font-family: var(--m-sans);
+    font-weight: 400;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+  }
+  :root[data-motion="calm"] {
+    scroll-behavior: auto;
+  }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background: var(--m-ground);
+    overflow-x: clip;
+  }
+  /* the taste rules (current approach, see scripts/qa.config.mjs): weights at 500 or below */
+  b,
+  strong,
+  th {
+    font-weight: 500;
+  }
+  ::selection {
+    background: var(--m-accent);
+    color: var(--m-on-accent);
+  }
+  :focus-visible {
+    outline: 1px solid var(--m-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* ------------------------------------------------------------------ type */
+
+.m-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--m-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--m-muted);
+}
+.m-label::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--m-dim);
+}
+.m-label[data-tone="accent"]::before {
+  background: var(--m-accent);
+}
+.m-label[data-tone="none"]::before {
+  display: none;
+}
+.m-mono {
+  font-family: var(--m-mono);
+  font-variant-numeric: tabular-nums;
+}
+.m-caps {
+  font-family: var(--m-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--m-muted);
+}
+
+/* ------------------------------------------------------------------ buttons: sharp, mono, uppercase */
+
+.m-btn {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0 1.75rem;
+  border: 1px solid var(--m-line-2);
+  background: var(--m-ground);
+  color: var(--m-text);
+  font-family: var(--m-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.m-btn:hover {
+  border-color: var(--m-muted);
+}
+.m-btn[data-variant="primary"] {
+  border-color: var(--m-accent);
+  background: var(--m-accent);
+  color: var(--m-on-accent);
+}
+.m-btn[data-variant="primary"]:hover {
+  background: #b7a3ff;
+  border-color: #b7a3ff;
+}
+.m-btn[data-size="sm"] {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  font-size: 0.72rem;
+}
+.m-btn:active {
+  translate: 0 1px;
+}
+
+/* ------------------------------------------------------------------ the frame: a column with hairlines and + marks */
+
+.m-col {
+  position: relative;
+  width: min(1024px, 100% - 32px);
+  margin-inline: auto;
+}
+.m-pad {
+  padding-inline: clamp(20px, 5vw, 56px);
+}
+/* the two long verticals down the page, at the column's edges */
+.m-frame {
+  position: relative;
+}
+.m-frame::before,
+.m-frame::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--m-line);
+  pointer-events: none;
+  z-index: 0;
+}
+.m-frame::before {
+  left: max(16px, 50% - 512px);
+}
+.m-frame::after {
+  right: max(16px, 50% - 512px);
+}
+.m-band {
+  position: relative;
+  border-top: 1px solid var(--m-line);
+}
+/* + marks where a band's top line crosses the verticals */
+.m-plus {
+  position: absolute;
+  top: -6px;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  z-index: 1;
+}
+.m-plus::before,
+.m-plus::after {
+  content: "";
+  position: absolute;
+  background: var(--m-plus);
+}
+.m-plus::before {
+  left: 5px;
+  top: 0;
+  width: 1px;
+  height: 11px;
+}
+.m-plus::after {
+  top: 5px;
+  left: 0;
+  width: 11px;
+  height: 1px;
+}
+.m-plus[data-at="l"] {
+  left: calc(max(16px, 50% - 512px) - 5px);
+}
+.m-plus[data-at="r"] {
+  right: calc(max(16px, 50% - 512px) - 5px);
+}
+
+/* ------------------------------------------------------------------ the hero */
+
+.m-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* capped, so a very tall window never asks for a giant canvas */
+  min-height: clamp(760px, 100svh, 980px);
+  background: var(--m-ground);
+  display: flex;
+  flex-direction: column;
+}
+.m-hero-poster,
+.m-hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.m-hero-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.m-hero-canvas {
+  opacity: 0;
+  transition: opacity 500ms ease;
+  touch-action: pan-y;
+}
+.m-hero[data-drawn="true"] .m-hero-canvas {
+  opacity: 1;
+}
+.m-hero[data-drawn="false"] .m-hero-canvas {
+  visibility: hidden;
+}
+.m-hero[data-drawn="true"] .m-hero-poster {
+  opacity: 0;
+  transition: opacity 500ms ease 200ms;
+}
+.m-hero-wide {
+  width: min(1260px, 100% - 32px);
+  margin-inline: auto;
+}
+
+/* flock tags in the field: a black chip with a hairline, so they read over any point */
+.m-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.45rem;
+  background: var(--m-ground);
+  border: 1px solid var(--m-line-2);
+  color: var(--m-soft);
+  font-family: var(--m-mono);
+  font-size: 0.66rem;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 400ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+  will-change: transform;
+}
+.m-tag[data-shown="true"] {
+  opacity: 1;
+}
+.m-tag[data-lit="true"] {
+  border-color: var(--m-accent);
+  color: var(--m-text);
+}
+/* the tag of the lobe the read is about lights in the accent */
+.m-tag[data-focus="true"] {
+  border-color: var(--m-accent);
+  background: #140f2a;
+  color: var(--m-text);
+}
+.m-tag[data-focus="true"] i {
+  color: var(--m-accent);
+}
+.m-tag i {
+  font-style: normal;
+  color: var(--m-muted);
+}
+.m-tag[data-lit="true"] i {
+  color: var(--m-accent);
+}
+
+/* the read: the flock in focus, on the field itself. It rides beside its flock with a hairline leader to the body;
+   on a phone it sits at the foot of the field, over the veil. */
+.m-readout {
+  position: relative;
+  margin-top: 2.5rem;
+  max-width: 22rem;
+  padding-left: 0.95rem;
+  border-left: 2px solid var(--m-accent);
+  transition: border-color 200ms ease;
+}
+.m-readout[data-hot="false"] {
+  border-left-color: var(--m-muted);
+}
+.m-readout[data-state]:not([data-state="ready"]) {
+  border-left-color: var(--m-line-2);
+}
+.m-readout .m-read-state {
+  font-family: var(--m-mono);
+  font-size: 0.72rem;
+  line-height: 1;
+  color: var(--m-muted);
+}
+.m-readout .m-read-state[data-tone="accent"] {
+  color: var(--m-accent);
+}
+.m-readout .m-read-facts {
+  font-family: var(--m-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--m-soft);
+}
+/* the cursor over the field: a crisp ring in the accent; tight when it's the hawk. The system cursor stays on the
+   words and everywhere else. */
+.m-hero[data-cursor="ring"] {
+  cursor: none;
+}
+.m-hero [data-words] {
+  cursor: auto;
+}
+.m-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.m-cursor[data-shown="true"] {
+  opacity: 1;
+}
+.m-cursor i {
+  position: absolute;
+  left: -13px;
+  top: -13px;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid var(--m-accent);
+  border-radius: 999px;
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-width 220ms ease,
+    background-color 220ms ease;
+}
+.m-cursor[data-mode="hawk"] i {
+  transform: scale(0.42);
+  border-width: 3px;
+  background: var(--m-accent);
+}
+
+@media (max-width: 899px) {
+  /* a phone: the flock carries only its tag; a tap opens a slim two-line read at the foot of the hero */
+  .m-readout {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 10px);
+    z-index: 2;
+    max-width: none;
+    margin: 0;
+    padding: 0.7rem 0.9rem 0.75rem;
+    background: rgb(0 0 0 / 0.9);
+    border-left: 2px solid var(--m-accent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 260ms ease;
+  }
+  .m-readout[data-shown="true"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .m-readout .m-read-facts,
+  .m-readout .m-read-state {
+    display: none;
+  }
+  .m-readout [data-cell="read"] {
+    margin-top: 0.3rem;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .m-readout [data-cell="read"] p {
+    min-height: 0;
+    font-size: 0.875rem;
+  }
+}
+
+/* the board's flight line: every meta by its hour, as flocks */
+.m-flight {
+  border-top: 1px solid var(--m-line);
+  border-bottom: 1px solid var(--m-line);
+  cursor: crosshair;
+}
+.m-flight-scale {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.15rem;
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 0.25rem;
+  font-family: var(--m-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.6875rem;
+  color: var(--m-muted);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ the board */
+
+/* a row in focus (hovered, focused, open, or its flock pointed at on the flight line): a 2 px accent rule, ink */
+[data-meta] > .m-board-row {
+  position: relative;
+  transition: background-color 160ms ease;
+}
+[data-meta] > .m-board-row::before {
+  content: "";
+  position: absolute;
+  left: -0.75rem;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--m-accent);
+  transform: scaleY(0);
+  transition: transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-meta][data-hot] > .m-board-row {
+  background: #0d0b16;
+}
+[data-meta][data-hot] > .m-board-row::before {
+  transform: scaleY(1);
+}
+[data-meta][data-hot] > .m-board-row .text-soft {
+  color: var(--m-text);
+}
+
+.m-board-row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 4rem 3.75rem;
+  column-gap: 0.75rem;
+  min-height: 56px;
+  padding: 0 0.25rem;
+  border-bottom: 1px solid var(--m-line);
+  width: 100%;
+  text-align: left;
+}
+@media (min-width: 760px) {
+  .m-board-row {
+    grid-template-columns: 2.25rem minmax(0, 1.6fr) 4rem 6rem 5.25rem 5.25rem 8rem minmax(0, 1fr);
+    column-gap: 1rem;
+    padding: 0 0.5rem;
+  }
+}
+button.m-board-row {
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+button.m-board-row:hover {
+  background: var(--m-raise);
+}
+.m-board-row[aria-expanded="true"] {
+  background: var(--m-raise);
+  border-bottom-color: transparent;
+}
+.m-up {
+  color: var(--m-up);
+}
+.m-down {
+  color: var(--m-down);
+}
+.m-flat {
+  color: var(--m-muted);
+}
+
+.m-skel {
+  display: block;
+  height: 10px;
+  background: #141414;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="calm"]) .m-skel {
+    animation: m-skel 1.6s ease-in-out infinite;
+  }
+}
+@keyframes m-skel {
+  50% {
+    background: #1d1d1d;
+  }
+}
+
+/* an expanding region (board rows, FAQ): height from 0 to auto with a grid-row trick */
+.m-open {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.m-open[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.m-open > * {
+  overflow: hidden;
+  min-height: 0;
+}
+:root[data-motion="calm"] .m-open {
+  transition: none;
+}
+
+/* ------------------------------------------------------------------ FAQ */
+
+/* questions: hairline rows, no boxes; the open one gets the accent rule and its number lights */
+.m-q {
+  position: relative;
+  border-bottom: 1px solid var(--m-line-2);
+  transition: background-color 200ms ease;
+}
+.m-q:first-child {
+  border-top: 1px solid var(--m-line-2);
+}
+.m-q::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: var(--m-accent);
+  transform: scaleY(0);
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.m-q:has(button[aria-expanded="true"]) {
+  background: #0d0b16;
+}
+.m-q:has(button[aria-expanded="true"])::before {
+  transform: scaleY(1);
+}
+.m-q button:hover {
+  background: #08070d;
+}
+.m-q button {
+  display: flex;
+  width: 100%;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem 0.9rem 1.5rem;
+  text-align: left;
+  font-size: 1rem;
+  color: var(--m-text);
+  cursor: pointer;
+}
+.m-q-icon {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.m-q-icon::before,
+.m-q-icon::after {
+  content: "";
+  position: absolute;
+  background: var(--m-muted);
+  transition:
+    transform 260ms ease,
+    background-color 160ms ease;
+}
+.m-q-icon::before {
+  left: 0;
+  top: 6.5px;
+  width: 14px;
+  height: 1px;
+}
+.m-q-icon::after {
+  left: 6.5px;
+  top: 0;
+  width: 1px;
+  height: 14px;
+}
+.m-q button:hover .m-q-icon::before,
+.m-q button:hover .m-q-icon::after {
+  background: var(--m-text);
+}
+.m-q button[aria-expanded="true"] .m-q-icon::after {
+  transform: scaleY(0);
+}
+
+/* no fade-up on every block (M5): motion happens where something happens (flocks forming, the ring's flight, the
+   rows' birds). .m-reveal stays as a hook. */
+
+/* the wallet button in the header, in Murmur's style */
+[data-wallet-button] {
+  font-family: var(--m-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 0.72rem;
+}
+
+/* closed regions are invisible, so their words don't count and can't take focus */
+.m-open[data-open="false"] > * {
+  visibility: hidden;
+  transition: visibility 0s linear 280ms;
+}
+
+/* ------------------------------------------------------------------ why a flock: the murmuration in depth */
+
+.m-why-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* the board: birds on a wire (src/murmur/Wire.tsx), and the line that fills until the next read */
+.m-wire {
+  display: block;
+  width: 58px;
+  height: 40px;
+}
+@media (min-width: 760px) {
+  .m-wire {
+    width: 108px;
+  }
+}
+.m-bigwire {
+  position: relative;
+  border-bottom: 1px solid var(--m-line);
+  padding-bottom: 0.75rem;
+}
+.m-bigwire-marks {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.25rem 4px 0 0;
+  font-family: var(--m-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--m-muted);
+}
+.m-refresh {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.m-refresh-line {
+  position: relative;
+  display: block;
+  height: 1px;
+  background: var(--m-line-2);
+  overflow: hidden;
+}
+.m-refresh-line i {
+  position: absolute;
+  inset: 0;
+  background: var(--m-soft);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+:root[data-motion="full"] .m-refresh-line[data-running] i {
+  animation: m-refill 60s linear forwards;
+}
+@keyframes m-refill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* the app: the real field drawn onto the render's screen, in its perspective (src/murmur/Phone.tsx) */
+.m-phone-screen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  border-radius: 46px;
+  overflow: hidden;
+  background: #0b0b0d;
+}
+.m-phone-bar {
+  position: absolute;
+  left: 34px;
+  right: 34px;
+  top: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--m-mono);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--m-muted);
+}
+.m-phone-sheet {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 40px;
+  padding: 18px 20px 20px;
+  border: 1px solid #26262c;
+  border-left: 3px solid var(--m-accent);
+  border-radius: 20px;
+  background: rgb(10 10 12 / 0.9);
+}
+.m-phone-sheet-k {
+  font-family: var(--m-mono);
+  font-size: 0.95rem;
+  color: var(--m-accent);
+}
+.m-phone-sheet-name {
+  margin-top: 8px;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--m-text);
+}
+.m-phone-sheet-name span {
+  font-family: var(--m-mono);
+  font-size: 1.2rem;
+}
+.m-phone-sheet-facts {
+  margin-top: 8px;
+  font-family: var(--m-mono);
+  font-size: 1rem;
+  color: var(--m-soft);
+}
+.m-phone-island {
+  position: absolute;
+  left: 158px;
+  top: 22px;
+  width: 100px;
+  height: 36px;
+  border-radius: 18px;
+  background: #000;
+}
+
+/* the coin's corner: its own small field, with $MURMURMAP's ring waiting at the edge (src/murmur/MiniField.tsx) */
+.m-nest {
+  position: relative;
+  border-top: 1px solid var(--m-line-2);
+  border-bottom: 1px solid var(--m-line-2);
+}
+.m-nest::before,
+.m-nest::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  width: 11px;
+  height: 11px;
+  background:
+    linear-gradient(var(--m-plus), var(--m-plus)) center / 1px 100% no-repeat,
+    linear-gradient(var(--m-plus), var(--m-plus)) center / 100% 1px no-repeat;
+}
+.m-nest::before {
+  left: -6px;
+}
+.m-nest::after {
+  right: -6px;
+}
+/* the ring is the control: a real button over it, with a label that says what it does, a hover ring and travel */
+.m-ring-btn {
+  position: absolute;
+  right: 12px;
+  top: calc(50% - 22px);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.m-ring-btn span {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition:
+    border-color 160ms ease,
+    transform 120ms ease;
+}
+.m-ring-btn em {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: -2px;
+  font-style: normal;
+  font-family: var(--m-mono);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  color: var(--m-accent);
+  transition: color 160ms ease;
+}
+.m-ring-btn:hover span,
+.m-ring-btn:focus-visible span {
+  border-color: var(--m-accent);
+}
+.m-ring-btn:hover em {
+  color: var(--m-text);
+}
+.m-ring-btn:active span {
+  transform: scale(0.88);
+}
+.m-ring-btn:disabled {
+  cursor: default;
+}
+.m-coin-panel .m-nest-cap {
+  padding-inline: 1.25rem;
+}
+.m-nest-cap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem 0.75rem;
+  padding: 0.7rem 0 0.8rem;
+  border-top: 1px solid var(--m-line);
+  font-size: 0.875rem;
+  color: var(--m-muted);
+}
+.m-specimen {
+  border-top: 1px solid var(--m-line);
+  border-bottom: 1px solid var(--m-line);
+}
+.m-specimen .m-refresh-line {
+  transition: opacity 300ms ease;
+}
+.m-specimen .m-refresh-line[data-shown="false"] {
+  opacity: 0;
+}

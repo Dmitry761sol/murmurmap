@@ -1,0 +1,37 @@
+{
+  "wing": {
+    "name": "Wing",
+    "about": "One starling in flight: two solid wings that read as an M. Calm at 16 px, a clear silhouette at 400.",
+    "parts": [
+      {
+        "d": "M 2 68 C 10 34 35 17 50 48 C 65 17 90 34 98 68 L 89 71 C 81 49 64 44 50 83 C 36 44 19 49 11 71 Z",
+        "tone": "ink"
+      }
+    ]
+  },
+  "peaks": {
+    "name": "Peaks",
+    "about": "An M from two solid chevrons that cross, two peaks or two flocks; the right one can carry the accent.",
+    "parts": [
+      {
+        "d": "M42 84 L66 16 L90 84 L75 84 L66 58.5 L57 84 Z",
+        "tone": "lit"
+      },
+      {
+        "d": "M10 84 L34 16 L58 84 L43 84 L34 58.5 L25 84 Z",
+        "tone": "ink"
+      }
+    ]
+  },
+  "block": {
+    "name": "Block",
+    "about": "A solid rounded square with the M cut out of it, an app-icon mark.",
+    "parts": [
+      {
+        "d": "M26 4 H74 A22 22 0 0 1 96 26 V74 A22 22 0 0 1 74 96 H26 A22 22 0 0 1 4 74 V26 A22 22 0 0 1 26 4 Z M22 76 L22 24 L34 24 L50 46 L66 24 L78 24 L78 76 L67 76 L67 44 L50 67 L33 44 L33 76 Z",
+        "tone": "ink",
+        "rule": "evenodd"
+      }
+    ]
+  }
+}

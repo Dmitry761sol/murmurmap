@@ -1,0 +1,166 @@
+{
+  "slug": "murmur",
+  "note": "Rendered by scripts/brand.mjs from src/brand/. Edit the sources, then run pnpm brand.",
+  "files": [
+    {
+      "file": "pfp.png",
+      "size": "1000x1000",
+      "source": "pfp",
+      "bytes": 374035
+    },
+    {
+      "file": "banner.png",
+      "size": "1500x500",
+      "source": "banner",
+      "bytes": 511591
+    },
+    {
+      "file": "post.png",
+      "size": "1200x675",
+      "source": "post",
+      "bytes": 292788
+    },
+    {
+      "file": "launch-card.png",
+      "size": "1200x675",
+      "source": "launch-card",
+      "bytes": 44817
+    },
+    {
+      "file": "post-tap.png",
+      "size": "1200x675",
+      "source": "post-tap",
+      "bytes": 652966
+    },
+    {
+      "file": "post-board.png",
+      "size": "1200x675",
+      "source": "post-board",
+      "bytes": 36001
+    },
+    {
+      "file": "post-edge.png",
+      "size": "1200x675",
+      "source": "post-edge",
+      "bytes": 44780
+    },
+    {
+      "file": "post-holders.png",
+      "size": "1200x675",
+      "source": "post-holders",
+      "bytes": 53738
+    },
+    {
+      "file": "og.png",
+      "size": "1200x630",
+      "source": "og",
+      "bytes": 55291
+    },
+    {
+      "file": "favicon-16.png",
+      "size": "16x16",
+      "source": "favicon",
+      "bytes": 572
+    },
+    {
+      "file": "favicon-32.png",
+      "size": "32x32",
+      "source": "favicon",
+      "bytes": 1209
+    },
+    {
+      "file": "favicon-48.png",
+      "size": "48x48",
+      "source": "favicon",
+      "bytes": 1780
+    },
+    {
+      "file": "solid/favicon-16.png",
+      "size": "16x16",
+      "source": "favicon-solid",
+      "bytes": 474
+    },
+    {
+      "file": "solid/favicon-32.png",
+      "size": "32x32",
+      "source": "favicon-solid",
+      "bytes": 945
+    },
+    {
+      "file": "solid/favicon-48.png",
+      "size": "48x48",
+      "source": "favicon-solid",
+      "bytes": 1423
+    },
+    {
+      "file": "apple-touch-icon.png",
+      "size": "180x180",
+      "source": "icon",
+      "bytes": 4095
+    },
+    {
+      "file": "icon-192.png",
+      "size": "192x192",
+      "source": "icon",
+      "bytes": 4387
+    },
+    {
+      "file": "icon-512.png",
+      "size": "512x512",
+      "source": "icon",
+      "bytes": 12585
+    },
+    {
+      "file": "pfp-circle.png",
+      "size": "1000x1000",
+      "source": "pfp",
+      "bytes": 508516
+    },
+    {
+      "file": "pfp-48.png",
+      "size": "48x48",
+      "source": "pfp",
+      "bytes": 2888
+    },
+    {
+      "file": "pfp-32.png",
+      "size": "32x32",
+      "source": "pfp",
+      "bytes": 1655
+    },
+    {
+      "file": "favicon.ico",
+      "size": "16+32+48",
+      "source": "favicon",
+      "bytes": 3615
+    },
+    {
+      "file": "favicon.svg",
+      "size": "any",
+      "source": "favicon",
+      "bytes": 745
+    },
+    {
+      "file": "solid/favicon.ico",
+      "size": "16+32+48",
+      "source": "favicon-solid",
+      "bytes": 2896
+    }
+  ],
+  "bannerSafeZone": {
+    "cropTop": 70,
+    "cropBottom": 70,
+    "pfpCircle": {
+      "cx": 208,
+      "cy": 468,
+      "r": 170
+    },
+    "note": "Phones crop about 70px off the top and bottom; the profile picture covers the bottom left. Keep words and faces inside x 460-1460, y 70-430."
+  },
+  "pfpSafeCircle": {
+    "cx": 500,
+    "cy": 500,
+    "r": 420,
+    "note": "X, Telegram and DexScreener crop the profile picture to a circle. The mark stays inside radius 420 of the centre; the ground fills the whole square."
+  }
+}

@@ -1,0 +1,17 @@
+/* Behaviour only, no look. Imported by src/styles.css. */
+
+/* useIdleLoop: CSS animations inside a paused loop stop where they are */
+[data-idle="paused"],
+[data-idle="paused"] * {
+  animation-play-state: paused !important;
+}
+
+/* endless loops marked data-loop stop for visitors who asked for less motion (or ?motion=calm) */
+:root[data-motion="calm"] [data-loop] {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-loop] {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,15 @@
+node_modules
+dist
+.output
+.tanstack
+.nitro
+qa-out
+shot*.png
+.env
+.env.local
+.env.*
+!.env.example
+*.tsbuildinfo
+public/art/
+.vercel
+launch/
