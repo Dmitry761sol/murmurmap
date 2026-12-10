@@ -1,0 +1,28 @@
+name: Extract Murmur Map source
+on:
+  push:
+    paths:
+      - '.github/workflows/extract-source.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Extract project and commit source
+        shell: bash
+        run: |
+          set -euo pipefail
+          unzip -q "murmurmap-upload-kit (1).zip" -d /tmp/murmurmap-extracted
+          test -f /tmp/murmurmap-extracted/murmurmap-site/package.json
+          cp -a /tmp/murmurmap-extracted/murmurmap-site/. .
+          git rm -- "murmurmap-upload-kit (1).zip"
+          git add -A
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Extract Murmur Map source for Vercel [skip ci]"
+          git push origin HEAD:main
